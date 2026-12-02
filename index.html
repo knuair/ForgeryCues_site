@@ -5,9 +5,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="A CLIP-based video deepfake detector learns from its own mistakes through failure-driven prompt refinement and Weighted Token Aggregation.">
   <title>Can we focus on Forgery Cues? | AAAI 2027</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./resources.js"></script><script defer src="./app.js"></script>
+  <link rel="icon" href="./assets/logo/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/js/resources.js"></script><script defer src="./assets/js/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,9 +49,9 @@
   <section class="paper-section" id="method" aria-labelledby="method-title">
     <h2 id="method-title">Method</h2>
     <p>Misclassified frames reveal forgery cues that the current class prompts overlook. We use these frames to revise the descriptions of real and fake faces during training.</p>
-    <figure class="figbox"><a class="fig-open" data-figure="fixed-and-refined" href="./assets/fixed-and-refined.pdf"><img src="./assets/fixed-and-refined.webp" width="2200" height="1394" loading="lazy" alt="Fixed class prompts are replaced by real and fake prompts updated from misclassified examples."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>From fixed to adaptive prompts.</strong> Incorrect predictions feed back into the class descriptions during training.</figcaption></figure>
+    <figure class="figbox"><a class="fig-open" data-figure="fixed-and-refined" href="./assets/fig/fixed-and-refined.pdf"><img src="./assets/fig/fixed-and-refined.webp" width="2200" height="1394" loading="lazy" alt="Fixed class prompts are replaced by real and fake prompts updated from misclassified examples."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>From fixed to adaptive prompts.</strong> Incorrect predictions feed back into the class descriptions during training.</figcaption></figure>
     <h3>Framework overview</h3>
-    <figure class="figbox"><a class="fig-open" data-figure="framework" href="./assets/framework.pdf"><img loading="lazy" src="./assets/framework.webp" width="2200" height="1740" alt="Architecture showing the CLIP visual encoder, weighted class tokens, patch adaptation, prompt refinement, and classification branches."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Framework overview.</strong> Global, patch, and text-guided predictions are combined for the final decision.</figcaption></figure>
+    <figure class="figbox"><a class="fig-open" data-figure="framework" href="./assets/fig/framework.pdf"><img loading="lazy" src="./assets/fig/framework.webp" width="2200" height="1740" alt="Architecture showing the CLIP visual encoder, weighted class tokens, patch adaptation, prompt refinement, and classification branches."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Framework overview.</strong> Global, patch, and text-guided predictions are combined for the final decision.</figcaption></figure>
     <ul class="method-points">
       <li><strong>Weighted Token Aggregation.</strong> Multiple class tokens gather visual cues in the last transformer block of CLIP ViT-L/14. Attention weights determine how much each token contributes to the global representation.</li>
       <li><strong>Forgery-aware patch adaptation.</strong> Manipulation masks identify real and fake regions during training. Contrastive losses shape the patch embeddings, while map supervision aligns patch–text similarity with the annotated regions.</li>
@@ -59,7 +59,7 @@
     </ul>
     <h3>Prompt refinement across training</h3>
     <p>Successive prompts describe more specific cues, including jawline definition, mouth contours, and reflections. Each column traces the revisions for one class.</p>
-    <figure class="figbox wide"><a class="fig-open" data-figure="prompt-evolution" href="./assets/prompt-evolution.pdf"><img loading="lazy" src="./assets/prompt-evolution.webp" width="2200" height="1121" alt="Real and fake prompts evolve from generic labels to descriptions of facial boundaries, texture, and light reflections."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Prompt evolution.</strong> The two columns trace the updates for the real and fake classes.</figcaption></figure>
+    <figure class="figbox wide"><a class="fig-open" data-figure="prompt-evolution" href="./assets/fig/prompt-evolution.pdf"><img loading="lazy" src="./assets/fig/prompt-evolution.webp" width="2200" height="1121" alt="Real and fake prompts evolve from generic labels to descriptions of facial boundaries, texture, and light reflections."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Prompt evolution.</strong> The two columns trace the updates for the real and fake classes.</figcaption></figure>
   </section>
   <section class="paper-section" id="results" aria-labelledby="results-title">
     <h2 id="results-title">Quantitative Results</h2>
@@ -80,24 +80,24 @@
   <section class="paper-section" id="qualitative" aria-labelledby="qual-title">
     <h2 id="qual-title">Qualitative Results</h2>
     <p>Patch–text similarity maps show which facial regions align with the fake prompt. Compare the predictions with the ground-truth mask across the four examples below.</p>
-    <figure class="figbox"><a class="fig-open" data-figure="localization" href="./assets/localization.pdf"><img loading="lazy" src="./assets/localization.webp" width="2200" height="2175" alt="Four rows comparing each manipulated input with its ground truth, VLAForge prediction, and our prediction."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Patch–text similarity.</strong> Each row shows one example, from the input frame on the left to our prediction on the right.</figcaption></figure>
+    <figure class="figbox"><a class="fig-open" data-figure="localization" href="./assets/fig/localization.pdf"><img loading="lazy" src="./assets/fig/localization.webp" width="2200" height="2175" alt="Four rows comparing each manipulated input with its ground truth, VLAForge prediction, and our prediction."><span class="zoom-icon"><svg><use href="#enlarge"/></svg></span></a><figcaption><strong>Patch–text similarity.</strong> Each row shows one example, from the input frame on the left to our prediction on the right.</figcaption></figure>
     <div class="viewer" aria-labelledby="viewer-title">
         <div class="viewer-head"><h3 id="viewer-title"><svg><use href="#focus"/></svg>Localization viewer</h3><span class="sample-count" id="sample-count">Sample A / D</span></div>
         <div class="viewer-field">
           <div class="image-column">
-            <div class="image-well"><img id="input-frame" src="./assets/frame-a-input.webp" width="256" height="256" alt="Manipulated input frame, sample A"></div>
+            <div class="image-well"><img id="input-frame" src="./assets/img/frame-a-input.webp" width="256" height="256" alt="Manipulated input frame, sample A"></div>
             <span class="view-label"><i class="square"></i>Input frame</span>
           </div>
           <div class="image-column">
-            <div class="image-well"><img id="output-frame" src="./assets/frame-a-ours.webp" width="256" height="256" alt="Our patch–text similarity prediction, sample A"></div>
+            <div class="image-well"><img id="output-frame" src="./assets/img/frame-a-ours.webp" width="256" height="256" alt="Our patch–text similarity prediction, sample A"></div>
             <span class="map-select"><i class="square map"></i><select id="map-mode" aria-label="Comparison map"><option value="ours">Our prediction</option><option value="baseline">VLAForge</option><option value="mask">Ground truth</option></select><svg><use href="#chev"/></svg></span>
           </div>
         </div>
         <div class="viewer-controls"><span>Explore samples</span><div class="thumbs" aria-label="Select a sample">
-          <button type="button" class="thumb" data-sample="a" aria-pressed="true" aria-label="Show sample A"><img src="./assets/frame-a-input.webp" alt=""></button>
-          <button type="button" class="thumb" data-sample="b" aria-pressed="false" aria-label="Show sample B"><img src="./assets/frame-b-input.webp" alt=""></button>
-          <button type="button" class="thumb" data-sample="c" aria-pressed="false" aria-label="Show sample C"><img src="./assets/frame-c-input.webp" alt=""></button>
-          <button type="button" class="thumb" data-sample="d" aria-pressed="false" aria-label="Show sample D"><img src="./assets/frame-d-input.webp" alt=""></button>
+          <button type="button" class="thumb" data-sample="a" aria-pressed="true" aria-label="Show sample A"><img src="./assets/img/frame-a-input.webp" alt=""></button>
+          <button type="button" class="thumb" data-sample="b" aria-pressed="false" aria-label="Show sample B"><img src="./assets/img/frame-b-input.webp" alt=""></button>
+          <button type="button" class="thumb" data-sample="c" aria-pressed="false" aria-label="Show sample C"><img src="./assets/img/frame-c-input.webp" alt=""></button>
+          <button type="button" class="thumb" data-sample="d" aria-pressed="false" aria-label="Show sample D"><img src="./assets/img/frame-d-input.webp" alt=""></button>
         </div></div>
         <span class="sr-only" id="viewer-live" aria-live="polite"></span>
       </div>
@@ -105,5 +105,5 @@
 </main>
 <footer><a href="#top">Back to top</a></footer>
 
-<dialog id="figure-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title">Figure</h2><div><a id="figure-pdf" href="./assets/framework.pdf" target="_blank" rel="noopener">Original PDF</a><button id="close-dialog" aria-label="Close figure"><svg><use href="#close"/></svg></button></div></div><div class="dialog-image"><img id="dialog-img" alt=""></div></dialog>
+<dialog id="figure-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title">Figure</h2><div><a id="figure-pdf" href="./assets/fig/framework.pdf" target="_blank" rel="noopener">Original PDF</a><button id="close-dialog" aria-label="Close figure"><svg><use href="#close"/></svg></button></div></div><div class="dialog-image"><img id="dialog-img" alt=""></div></dialog>
 </body></html>

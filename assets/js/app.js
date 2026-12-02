@@ -52,9 +52,9 @@ function updateViewer() {
   const mode = mapMode.value;
   const input = document.querySelector("#input-frame");
   const output = document.querySelector("#output-frame");
-  input.src = "./assets/frame-" + sample + "-input.webp";
+  input.src = "./assets/img/frame-" + sample + "-input.webp";
   input.alt = "Manipulated input frame, sample " + letter;
-  output.src = "./assets/frame-" + sample + "-" + mode + ".webp";
+  output.src = "./assets/img/frame-" + sample + "-" + mode + ".webp";
   output.alt = mapNames[mode] + ", sample " + letter;
   document.querySelector("#sample-count").textContent = "Sample " + letter + " / D";
   document.querySelector("#viewer-live").textContent = "Sample " + letter + ". " + mapNames[mode] + ".";
