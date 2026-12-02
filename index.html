@@ -6,8 +6,8 @@
   <meta name="description" content="A CLIP-based video deepfake detector learns from its own mistakes through failure-driven prompt refinement and Weighted Token Aggregation.">
   <title>Can we focus on Forgery Cues? | AAAI 2027</title>
   <link rel="icon" href="./assets/logo/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script defer src="./assets/js/resources.js"></script><script defer src="./assets/js/app.js"></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=0dfd6d6ef8">
+  <script defer src="./assets/js/resources.js"></script><script defer src="./assets/js/app.js?v=b24fd45ce0"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,18 +63,67 @@
   </section>
   <section class="paper-section" id="results" aria-labelledby="results-title">
     <h2 id="results-title">Quantitative Results</h2>
-    <p>After training on FaceForensics++ (c23), our method achieves video-level AUCs of 95.5 on Celeb-DF v2, 88.9 on DFDC, and 97.2 on DFD. The tables compare performance across datasets and generators and isolate the effect of refining the prompts. All values are ROC AUC on a 0–100 scale.</p>
-    <div class="benchmark">
-      <div class="bench-tabs" role="tablist" aria-label="Result table">
-        <button type="button" role="tab" id="tab-datasets" aria-selected="true" aria-controls="bench-panel" data-table="datasets">Cross-dataset</button>
-        <button type="button" role="tab" id="tab-generators" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-table="generators">Cross-generator</button>
-        <button type="button" role="tab" id="tab-prompts" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-table="prompts">Prompt ablation</button>
-      </div>
-      <div id="bench-panel" role="tabpanel" aria-labelledby="tab-datasets" tabindex="0">
-        <div class="table-tools"><h3 id="bench-title">Cross-dataset generalization</h3><div class="level-control"><label class="sr-only" for="level">Evaluation level</label><select id="level"><option value="video">Video-level AUC</option><option value="frame">Frame-level AUC</option></select><svg><use href="#chev"/></svg></div></div>
-        <div class="table-scroll" tabindex="0" aria-label="Benchmark table"><table id="bench-table"><caption class="sr-only">Selected methods from Table 2, video-level AUC</caption><thead><tr><th scope="col">Method</th><th scope="col">CDF-v2</th><th scope="col">DFDC</th><th scope="col">DFD</th></tr></thead><tbody><tr><th scope="row">RepDFD</th><td>89.9</td><td>81.0</td><td>95.1</td></tr><tr><th scope="row">VLAForge†</th><td>94.8</td><td>86.8</td><td>96.3</td></tr><tr class="ours"><th scope="row">Ours</th><td>95.5</td><td>88.9</td><td>97.2</td></tr></tbody></table></div>
-        <p id="table-note" class="table-note">Selected methods from Table 2. † Reproduced using official code under consistent settings.</p>
-      </div>
+    <p>The detector is trained on FaceForensics++ (c23). The first two tables report cross-dataset ROC AUC. The third reports frame-level and video-level ROC AUC on the DF40 full-face synthesis subset. Higher values are better.</p>
+    <h3 id="result-table-1">Frame-level AUC</h3>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="result-table-1">
+      <table aria-labelledby="result-table-1"><thead><tr><th scope="col">Method</th><th scope="col">Venue</th><th scope="col">CDF-v1</th><th scope="col">CDF-v2</th><th scope="col">DFDC</th><th scope="col">DFD</th><th scope="col">Avg.</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Xception <span class="method-citation">(Rossler et al. 2019)</span></th><td>ICCV’19</td><td>77.9</td><td>73.7</td><td>70.8</td><td>81.6</td><td>76.0</td></tr>
+          <tr><th scope="row">X-ray <span class="method-citation">(Li et al. 2020a)</span></th><td>CVPR’20</td><td>70.9</td><td>67.9</td><td>63.3</td><td>76.6</td><td>69.7</td></tr>
+          <tr><th scope="row">FFD <span class="method-citation">(Dang et al. 2020)</span></th><td>CVPR’20</td><td>78.4</td><td>74.4</td><td>70.3</td><td>80.2</td><td>75.8</td></tr>
+          <tr><th scope="row">SPSL <span class="method-citation">(Liu et al. 2021)</span></th><td>CVPR’21</td><td>81.5</td><td>76.5</td><td>70.4</td><td>81.2</td><td>77.4</td></tr>
+          <tr><th scope="row">SRM <span class="method-citation">(Luo et al. 2021)</span></th><td>CVPR’21</td><td>79.3</td><td>75.5</td><td>70.0</td><td>81.2</td><td>76.5</td></tr>
+          <tr><th scope="row">Recce <span class="method-citation">(Cao et al. 2022)</span></th><td>CVPR’22</td><td>76.8</td><td>73.2</td><td>71.3</td><td>81.2</td><td>75.6</td></tr>
+          <tr><th scope="row">SBI <span class="method-citation">(Shiohara and Yamasaki 2022)</span></th><td>CVPR’22</td><td>83.1</td><td>80.2</td><td>71.4</td><td>77.4</td><td>78.0</td></tr>
+          <tr><th scope="row">UCF <span class="method-citation">(Yan et al. 2023a)</span></th><td>ICCV’23</td><td>77.9</td><td>75.3</td><td>71.9</td><td>80.7</td><td>76.5</td></tr>
+          <tr><th scope="row">ProDet <span class="method-citation">(Cheng et al. 2024)</span></th><td>Neurips’24</td><td>90.9</td><td>84.5</td><td>72.4</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">LSDA <span class="method-citation">(Yan et al. 2024a)</span></th><td>CVPR’24</td><td>86.7</td><td>83.0</td><td>73.6</td><td>88.0</td><td>82.8</td></tr>
+          <tr><th scope="row">RepDFD <span class="method-citation">(Lin et al. 2025)</span></th><td>AAAI’25</td><td>83.0</td><td>80.0</td><td>77.3</td><td>85.8</td><td>81.5</td></tr>
+          <tr><th scope="row">VLAForge<sup>†</sup> <span class="method-citation">(Zhu et al. 2026)</span></th><td>CVPR’26</td><td>89.2</td><td>89.8</td><td>84.6</td><td>92.3</td><td>89.0</td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>–</td><td>92.6</td><td>89.8</td><td>86.7</td><td>93.3</td><td>90.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">† Reproduced using the official code under consistent experimental settings.</p>
+    <h3 id="result-table-2">Video-level AUC</h3>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="result-table-2">
+      <table aria-labelledby="result-table-2"><thead><tr><th scope="col">Method</th><th scope="col">Venue</th><th scope="col">CDF-v2</th><th scope="col">DFDC</th><th scope="col">DFD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">SBI <span class="method-citation">(Shiohara and Yamasaki 2022)</span></th><td>CVPR’22</td><td>93.2</td><td>72.4</td><td>88.2</td></tr>
+          <tr><th scope="row">TALL <span class="method-citation">(Xu et al. 2023)</span></th><td>ICCV’23</td><td>83.1</td><td>69.3</td><td>83.3</td></tr>
+          <tr><th scope="row">SeeABLE <span class="method-citation">(Larue et al. 2023)</span></th><td>ICCV’23</td><td>87.3</td><td>75.9</td><td>–</td></tr>
+          <tr><th scope="row">IID <span class="method-citation">(Huang et al. 2023)</span></th><td>CVPR’23</td><td>83.8</td><td>70.0</td><td>93.9</td></tr>
+          <tr><th scope="row">SFDG <span class="method-citation">(Wang et al. 2023)</span></th><td>CVPR’23</td><td>75.8</td><td>73.6</td><td>88</td></tr>
+          <tr><th scope="row">CADDM <span class="method-citation">(Dong et al. 2023)</span></th><td>CVPR’23</td><td>93.9</td><td>73.9</td><td>–</td></tr>
+          <tr><th scope="row">LAA-NET <span class="method-citation">(Nguyen et al. 2024)</span></th><td>CVPR’24</td><td>95.4</td><td>–</td><td>80.0</td></tr>
+          <tr><th scope="row">SAM <span class="method-citation">(Choi et al. 2024)</span></th><td>CVPR’24</td><td>89.0</td><td>–</td><td>96.1</td></tr>
+          <tr><th scope="row">ProDet <span class="method-citation">(Cheng et al. 2024)</span></th><td>Neurips’24</td><td>92.6</td><td>70.7</td><td>90.1</td></tr>
+          <tr><th scope="row">LSDA <span class="method-citation">(Yan et al. 2024a)</span></th><td>CVPR’24</td><td>89.8</td><td>73.5</td><td>95.6</td></tr>
+          <tr><th scope="row">CDFA <span class="method-citation">(Lin et al. 2024)</span></th><td>ECCV’24</td><td>93.8</td><td>83.0</td><td>95.4</td></tr>
+          <tr><th scope="row">Effort<sup>†</sup> <span class="method-citation">(Yan et al. 2024b)</span></th><td>ICML’25</td><td>92.7</td><td>85.1</td><td>95.7</td></tr>
+          <tr><th scope="row">Yan et al. <span class="method-citation">(Yan et al. 2025)</span></th><td>CVPR’25</td><td>94.7</td><td>84.3</td><td>96.5</td></tr>
+          <tr><th scope="row">FCG <span class="method-citation">(Han et al. 2025)</span></th><td>CVPR’25</td><td>95.0</td><td>81.8</td><td>–</td></tr>
+          <tr><th scope="row">RepDFD <span class="method-citation">(Lin et al. 2025)</span></th><td>AAAI’25</td><td>89.9</td><td>81.0</td><td>95.1</td></tr>
+          <tr><th scope="row">VLAForge<sup>†</sup> <span class="method-citation">(Zhu et al. 2026)</span></th><td>CVPR’26</td><td>94.8</td><td>86.8</td><td>96.3</td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>–</td><td>95.5</td><td>88.9</td><td>97.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">† Reproduced using the official code under consistent experimental settings.</p>
+    <h3 id="result-table-3">Cross-generator Results</h3>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="result-table-3">
+      <table aria-labelledby="result-table-3"><thead><tr><th scope="col">Level</th><th scope="col">Method</th><th scope="col">VQGAN</th><th scope="col">StyleGAN</th><th scope="col">SiT</th><th scope="col">DiT</th><th scope="col">PixArt</th></tr></thead>
+        <tbody>
+          <tr><th class="eval-level" scope="rowgroup" rowspan="3">Frame-level</th><th scope="row">RepDFD</th><td>80.5</td><td>82.2</td><td>58.2</td><td>58.7</td><td>88.5</td></tr>
+          <tr><th scope="row">VLAForge</th><td>97.3</td><td>96.9</td><td>76.0</td><td>70.0</td><td>97.9</td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>99.7</td><td>98.9</td><td>82.3</td><td>77.7</td><td>99.1</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th class="eval-level" scope="rowgroup" rowspan="3">Video-level</th><th scope="row">RepDFD</th><td>85.0</td><td>86.3</td><td>69.3</td><td>58.9</td><td>94.8</td></tr>
+          <tr><th scope="row">VLAForge</th><td>99.1</td><td>96.9</td><td>84.0</td><td>80.3</td><td>99.3</td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>100</td><td>100</td><td>96.4</td><td>94.1</td><td>100</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
   <section class="paper-section" id="qualitative" aria-labelledby="qual-title">
